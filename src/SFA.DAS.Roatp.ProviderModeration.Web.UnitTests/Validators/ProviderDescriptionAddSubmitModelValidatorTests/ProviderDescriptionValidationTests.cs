@@ -104,6 +104,8 @@ namespace SFA.DAS.Roatp.ProviderModeration.Web.UnitTests.Validators.ProviderDesc
         [TestCase("\\")]
         [TestCase("<")]
         [TestCase(">")]
+        [TestCase("&")]
+        [TestCase("%")]
         public void WhenInValidCharacter_ShouldHaveErrorForProviderDescription(string providerDescription)
         {
             var sut = new ProviderDescriptionSubmitModelValidator();
@@ -115,7 +117,8 @@ namespace SFA.DAS.Roatp.ProviderModeration.Web.UnitTests.Validators.ProviderDesc
 
             var result = sut.TestValidate(submitModel);
 
-            result.ShouldHaveValidationErrorFor(c => c.ProviderDescription).WithErrorMessage(ProviderDescriptionSubmitModelValidator.ProviderDescriptionHasInvalidCharacter); ;
+            result.ShouldHaveValidationErrorFor(c => c.ProviderDescription)
+                .WithErrorMessage(ProviderDescriptionSubmitModelValidator.ProviderDescriptionHasInvalidCharacter); ;
         }
 
         [TestCase("a")]
