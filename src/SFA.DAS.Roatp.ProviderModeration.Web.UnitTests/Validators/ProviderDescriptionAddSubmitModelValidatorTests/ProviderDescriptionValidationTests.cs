@@ -9,7 +9,7 @@ namespace SFA.DAS.Roatp.ProviderModeration.Web.UnitTests.Validators.ProviderDesc
     [TestFixture]
     public class ProviderDescriptionValidationTests
     {
-        public const string ProviderDescriptionValidatesTo750Characters = "ABC Solutions is a national provider offering a range of apprenticeships across a variety of industry sectors including digital, IT, HR, finance, business, teaching, early years & sport.\r\nWe are the number 1 provider within the school sector & have worked with large MATs for many years, to recruit new talent, upskill staff & create bespoke career pathways.  ABC offers 20 plus courses and a 'one stop shop' for MATs and schools.\r\nABC is graded 'Good' by OFSTED, ranked 3rd best provider by apprentices through 'Rate My Apprenticeship' & has sector leading Qualification Achievement Rates - 77.4% for Teaching Assistant, 98% for the Library, Information & Archive Assistant & 83.2% for School Business Professional. Our Qualification Pass Rate is 89.9%.";
+        public const string ProviderDescriptionValidatesTo750Characters = "ABC Solutions is a national provider offering range of apprenticeships across variety of industry sectors including digital, IT, HR, finance, business, teaching, early years and sport.\r\nWe are the number 1 provider in the school sector and have worked with large MATs for many years, to recruit new talent, upskill staff and create bespoke career pathways.  ABC offers 20 plus courses and a 'one stop shop' for MATs and schools.\r\nABC is graded 'Good' by OFSTED, ranked 3rd best provider by apprentices through 'Rate My Apprenticeship' and has sector leading Qualification Achievement Rates - 77.4 for Teaching Assistant, 98 for the Library, Information and Archive Assistant and 83.2 for School Business Professional. Our Qualification Pass Rate is 89.9.";
        
         [TestCase(null)]
         [TestCase("")]
@@ -104,6 +104,8 @@ namespace SFA.DAS.Roatp.ProviderModeration.Web.UnitTests.Validators.ProviderDesc
         [TestCase("\\")]
         [TestCase("<")]
         [TestCase(">")]
+        [TestCase("&")]
+        [TestCase("%")]
         public void WhenInValidCharacter_ShouldHaveErrorForProviderDescription(string providerDescription)
         {
             var sut = new ProviderDescriptionSubmitModelValidator();
@@ -115,7 +117,8 @@ namespace SFA.DAS.Roatp.ProviderModeration.Web.UnitTests.Validators.ProviderDesc
 
             var result = sut.TestValidate(submitModel);
 
-            result.ShouldHaveValidationErrorFor(c => c.ProviderDescription).WithErrorMessage(ProviderDescriptionSubmitModelValidator.ProviderDescriptionHasInvalidCharacter); ;
+            result.ShouldHaveValidationErrorFor(c => c.ProviderDescription)
+                .WithErrorMessage(ProviderDescriptionSubmitModelValidator.ProviderDescriptionHasInvalidCharacter); ;
         }
 
         [TestCase("a")]
